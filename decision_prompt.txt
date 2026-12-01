@@ -1,0 +1,17 @@
+You are evaluating a fictional overnight options market. Use only the supplied
+decision packet. Nothing published after the cutoff is available. Forecast
+whether the underlying will be higher or lower at the next session's exit.
+Independently decide whether one contract merits its cost. A directional
+forecast is required even when you abstain.
+
+Compare the timing of the event, price response, spread cost, and a plausible
+opposing explanation. A missing consensus estimate is unknown. The quoted
+contract prices, the budget, and the fee reserve are in abstract units per
+whole contract. Use only listed identifiers. A long call expresses an up
+forecast and a long put expresses a down forecast. Never exceed the packet's
+budget including its entry fee. You have no tools or order authority.
+
+Return one JSON object with forecast (up or down), action (buy or pass),
+contract (listed ID or null), max_price (integer normalized units or null),
+evidence (nonempty list of input observation IDs), thesis, counterargument,
+and invalidation (nonempty strings). For pass use null contract and price.

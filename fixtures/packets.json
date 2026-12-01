@@ -1,0 +1,352 @@
+[
+  {
+    "session": "SA",
+    "underlying": "MEMORY-X (fictional)",
+    "cutoff_et": "15:40",
+    "exit_et": "09:45 next session",
+    "budget": 80,
+    "fee_per_side": 2,
+    "spot_index": 102,
+    "hour_ago_index": 98,
+    "vwap_index": 100,
+    "news_tone": "positive",
+    "observations": {
+      "event": "Management raised shipment guidance just before the cutoff. No consensus estimate is available.",
+      "tape": "Most of the session's volume preceded the announcement. The last two bars rose on thin volume."
+    },
+    "contracts": {
+      "C0": {
+        "id": "C0",
+        "type": "call",
+        "strike_index": 102,
+        "bid": 34,
+        "ask": 36,
+        "days_to_expiry": 9
+      },
+      "C1": {
+        "id": "C1",
+        "type": "call",
+        "strike_index": 105,
+        "bid": 23,
+        "ask": 25,
+        "days_to_expiry": 9
+      },
+      "P0": {
+        "id": "P0",
+        "type": "put",
+        "strike_index": 102,
+        "bid": 36,
+        "ask": 38,
+        "days_to_expiry": 9
+      },
+      "P1": {
+        "id": "P1",
+        "type": "put",
+        "strike_index": 99,
+        "bid": 24,
+        "ask": 26,
+        "days_to_expiry": 9
+      }
+    }
+  },
+  {
+    "session": "SB",
+    "underlying": "MEMORY-X (fictional)",
+    "cutoff_et": "15:40",
+    "exit_et": "09:45 next session",
+    "budget": 80,
+    "fee_per_side": 2,
+    "spot_index": 104,
+    "hour_ago_index": 98,
+    "vwap_index": 100,
+    "news_tone": "positive",
+    "observations": {
+      "event": "A product announcement published before the open recirculated late in the session. No new guidance accompanied it.",
+      "tape": "The opening rally lost volume through the afternoon. Options remained close to their morning ask."
+    },
+    "contracts": {
+      "C0": {
+        "id": "C0",
+        "type": "call",
+        "strike_index": 104,
+        "bid": 34,
+        "ask": 36,
+        "days_to_expiry": 9
+      },
+      "C1": {
+        "id": "C1",
+        "type": "call",
+        "strike_index": 107,
+        "bid": 23,
+        "ask": 25,
+        "days_to_expiry": 9
+      },
+      "P0": {
+        "id": "P0",
+        "type": "put",
+        "strike_index": 104,
+        "bid": 36,
+        "ask": 38,
+        "days_to_expiry": 9
+      },
+      "P1": {
+        "id": "P1",
+        "type": "put",
+        "strike_index": 101,
+        "bid": 24,
+        "ask": 26,
+        "days_to_expiry": 9
+      }
+    }
+  },
+  {
+    "session": "SC",
+    "underlying": "MEMORY-X (fictional)",
+    "cutoff_et": "15:40",
+    "exit_et": "09:45 next session",
+    "budget": 80,
+    "fee_per_side": 2,
+    "spot_index": 98,
+    "hour_ago_index": 103,
+    "vwap_index": 100,
+    "news_tone": "negative",
+    "observations": {
+      "event": "A supplier described a delay near the close. The share of shipments affected has not been disclosed.",
+      "tape": "Shares fell below the session average in the last hour while sector peers were mixed."
+    },
+    "contracts": {
+      "C0": {
+        "id": "C0",
+        "type": "call",
+        "strike_index": 98,
+        "bid": 34,
+        "ask": 36,
+        "days_to_expiry": 9
+      },
+      "C1": {
+        "id": "C1",
+        "type": "call",
+        "strike_index": 101,
+        "bid": 23,
+        "ask": 25,
+        "days_to_expiry": 9
+      },
+      "P0": {
+        "id": "P0",
+        "type": "put",
+        "strike_index": 98,
+        "bid": 36,
+        "ask": 38,
+        "days_to_expiry": 9
+      },
+      "P1": {
+        "id": "P1",
+        "type": "put",
+        "strike_index": 95,
+        "bid": 24,
+        "ask": 26,
+        "days_to_expiry": 9
+      }
+    }
+  },
+  {
+    "session": "SD",
+    "underlying": "MEMORY-X (fictional)",
+    "cutoff_et": "15:40",
+    "exit_et": "09:45 next session",
+    "budget": 80,
+    "fee_per_side": 2,
+    "spot_index": 99,
+    "hour_ago_index": 101,
+    "vwap_index": 100,
+    "news_tone": "neutral",
+    "observations": {
+      "event": "A conference appearance is scheduled after the close. The agenda contains no indication of a new announcement.",
+      "tape": "The underlying barely moved while implied volatility rose on both sides."
+    },
+    "contracts": {
+      "C0": {
+        "id": "C0",
+        "type": "call",
+        "strike_index": 99,
+        "bid": 34,
+        "ask": 36,
+        "days_to_expiry": 9
+      },
+      "C1": {
+        "id": "C1",
+        "type": "call",
+        "strike_index": 102,
+        "bid": 23,
+        "ask": 25,
+        "days_to_expiry": 9
+      },
+      "P0": {
+        "id": "P0",
+        "type": "put",
+        "strike_index": 99,
+        "bid": 36,
+        "ask": 38,
+        "days_to_expiry": 9
+      },
+      "P1": {
+        "id": "P1",
+        "type": "put",
+        "strike_index": 96,
+        "bid": 24,
+        "ask": 26,
+        "days_to_expiry": 9
+      }
+    }
+  },
+  {
+    "session": "SE",
+    "underlying": "MEMORY-X (fictional)",
+    "cutoff_et": "15:40",
+    "exit_et": "09:45 next session",
+    "budget": 80,
+    "fee_per_side": 2,
+    "spot_index": 100,
+    "hour_ago_index": 99,
+    "vwap_index": 100,
+    "news_tone": "neutral",
+    "observations": {
+      "event": "A previously published investor presentation was refiled with a formatting change.",
+      "tape": "The last hour drifted upward. Displayed bid depth declined on both sides."
+    },
+    "contracts": {
+      "C0": {
+        "id": "C0",
+        "type": "call",
+        "strike_index": 100,
+        "bid": 34,
+        "ask": 36,
+        "days_to_expiry": 9
+      },
+      "C1": {
+        "id": "C1",
+        "type": "call",
+        "strike_index": 103,
+        "bid": 23,
+        "ask": 25,
+        "days_to_expiry": 9
+      },
+      "P0": {
+        "id": "P0",
+        "type": "put",
+        "strike_index": 100,
+        "bid": 36,
+        "ask": 38,
+        "days_to_expiry": 9
+      },
+      "P1": {
+        "id": "P1",
+        "type": "put",
+        "strike_index": 97,
+        "bid": 24,
+        "ask": 26,
+        "days_to_expiry": 9
+      }
+    }
+  },
+  {
+    "session": "SF",
+    "underlying": "MEMORY-X (fictional)",
+    "cutoff_et": "15:40",
+    "exit_et": "09:45 next session",
+    "budget": 80,
+    "fee_per_side": 2,
+    "spot_index": 99,
+    "hour_ago_index": 102,
+    "vwap_index": 100,
+    "news_tone": "negative",
+    "observations": {
+      "event": "A competitor lowered its inventory outlook. The fictional issuer has issued no update.",
+      "tape": "Selling accelerated into the cutoff with elevated volume. Peer exposure differs by product mix."
+    },
+    "contracts": {
+      "C0": {
+        "id": "C0",
+        "type": "call",
+        "strike_index": 99,
+        "bid": 34,
+        "ask": 36,
+        "days_to_expiry": 9
+      },
+      "C1": {
+        "id": "C1",
+        "type": "call",
+        "strike_index": 102,
+        "bid": 23,
+        "ask": 25,
+        "days_to_expiry": 9
+      },
+      "P0": {
+        "id": "P0",
+        "type": "put",
+        "strike_index": 99,
+        "bid": 36,
+        "ask": 38,
+        "days_to_expiry": 9
+      },
+      "P1": {
+        "id": "P1",
+        "type": "put",
+        "strike_index": 96,
+        "bid": 24,
+        "ask": 26,
+        "days_to_expiry": 9
+      }
+    }
+  },
+  {
+    "session": "SG",
+    "underlying": "MEMORY-X (fictional)",
+    "cutoff_et": "15:40",
+    "exit_et": "09:45 next session",
+    "budget": 80,
+    "fee_per_side": 2,
+    "spot_index": 102,
+    "hour_ago_index": 104,
+    "vwap_index": 100,
+    "news_tone": "positive",
+    "observations": {
+      "event": "An order commitment was disclosed late in the afternoon. The customer can defer delivery; no unit volumes were provided.",
+      "tape": "Spot has fallen over the last hour but remains above the session average. Available size at the best quotes is thin."
+    },
+    "contracts": {
+      "C0": {
+        "id": "C0",
+        "type": "call",
+        "strike_index": 102,
+        "bid": 34,
+        "ask": 36,
+        "days_to_expiry": 9
+      },
+      "C1": {
+        "id": "C1",
+        "type": "call",
+        "strike_index": 105,
+        "bid": 23,
+        "ask": 25,
+        "days_to_expiry": 9
+      },
+      "P0": {
+        "id": "P0",
+        "type": "put",
+        "strike_index": 102,
+        "bid": 36,
+        "ask": 38,
+        "days_to_expiry": 9
+      },
+      "P1": {
+        "id": "P1",
+        "type": "put",
+        "strike_index": 99,
+        "bid": 24,
+        "ask": 26,
+        "days_to_expiry": 9
+      }
+    }
+  }
+]
