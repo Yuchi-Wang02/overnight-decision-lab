@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="An open SNDK research experiment testing whether a language model can forecast overnight moves and estimate option values before seeing market quotes.">
+  <title>Overnight Decision Lab · SNDK Research</title>
+  <meta property="og:title" content="Overnight Decision Lab · Pricing the overnight move">
+  <meta property="og:description" content="Explore 127 historical SNDK nights and the design of a 120-session blind option-pricing study.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yuchi-wang02.github.io/overnight-decision-lab/">
+  <meta property="og:image" content="https://yuchi-wang02.github.io/overnight-decision-lab/assets/preview.webp">
+  <meta property="og:image:alt" content="Research report showing the monthly calibration map and study metrics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/research-data.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#main" aria-label="Overnight Decision Lab, top">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        Overnight Decision Lab
+      </a>
+      <nav aria-label="Primary">
+        <a href="#calibration">Calibration</a>
+        <a href="#protocol">Protocol</a>
+        <a class="repo" href="https://github.com/Yuchi-Wang02/overnight-decision-lab">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap intro" aria-labelledby="study-title">
+      <div class="intro-text">
+        <p class="kicker"><span class="security">SNDK</span><span class="rule"></span>Equity &amp; options research</p>
+        <h1 id="study-title">Pricing the<br><em>overnight move.</em></h1>
+        <p class="lede">Can a language model estimate an option’s displayed bid the next morning, before it sees tonight’s quote?</p>
+        <div class="actions">
+          <a class="primary" href="#calibration">Explore the data</a>
+          <a class="secondary" href="#protocol">Read the protocol</a>
+        </div>
+      </div>
+
+      <figure class="map-panel" aria-labelledby="map-heading">
+        <div class="figure-heading">
+          <div>
+            <p class="kicker"><span class="dot"></span>Historical calibration</p>
+            <h2 id="map-heading">Six months of overnight moves</h2>
+          </div>
+          <span class="figure-unit">2026</span>
+        </div>
+        <div id="month-map" class="month-map" aria-label="Observed outcomes by month"></div>
+        <div class="map-legend" aria-label="Outcome legend">
+          <span><i class="swatch down"></i>Large decline</span>
+          <span><i class="swatch flat"></i>Inside band</span>
+          <span><i class="swatch up"></i>Large rise</span>
+        </div>
+        <figcaption>Each tile is one night. Within each month, tiles are grouped by outcome. Select a month to inspect its counts.</figcaption>
+      </figure>
+    </section>
+
+    <section class="stat-band" aria-label="Research snapshot">
+      <div class="wrap stats">
+        <div><p>Calibration sample</p><strong>127 <small>nights</small></strong><span>June–November 2026</span></div>
+        <div><p>Large-move threshold</p><strong>±6.63<small>%</small></strong><span>Frozen from the historical sample</span></div>
+        <div><p>Event nights</p><strong>14 <small>of 127</small></strong><span>113 ordinary nights</span></div>
+        <div><p>Forward study</p><strong>120 <small>nights</small></strong><span>Planned observation window</span></div>
+      </div>
+    </section>
+
+    <section class="wrap content-section" id="calibration" aria-labelledby="cal-title">
+      <div class="section-heading">
+        <div><p class="kicker"><span class="dot"></span>Historical sample</p><h2 id="cal-title">Explore the calibration</h2></div>
+        <p>Compare the actual overnight outcomes by event group or month. The same ±6.63% boundary applies to every view.</p>
+      </div>
+      <div class="explorer">
+        <div class="explorer-controls">
+          <fieldset class="mode-set"><legend class="sr-only">Explore by</legend>
+            <button id="group-mode" type="button" aria-pressed="true">By event group</button>
+            <button id="month-mode" type="button" aria-pressed="false">By month</button>
+          </fieldset>
+          <div class="slice-picker"><label for="slice-select">Sample</label><select id="slice-select"></select></div>
+        </div>
+        <div class="explorer-body">
+          <div class="distribution">
+            <div class="plot-title"><h3 id="sample-title">All nights</h3><span id="sample-size" class="sample-size"></span></div>
+            <p class="axis-title">Share of observed nights</p>
+            <div id="outcome-plot"></div>
+          </div>
+          <aside class="reading"><p class="kicker">Sample notes</p><h3 id="reading-title"></h3><p id="sample-note"></p><div class="benchmark" id="benchmark"></div></aside>
+        </div>
+        <p class="chart-caption">Each observation runs from 20 minutes before the close to 9:45 a.m. Eastern on the next trading day. The stock return determines the outcome.</p>
+      </div>
+      <span class="sr-only" aria-live="polite" id="plot-status"></span>
+    </section>
+
+    <section id="protocol" class="protocol" aria-labelledby="protocol-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="kicker"><span class="dot"></span>Forward experiment</p><h2 id="protocol-title">A forecast, sealed before the quote.</h2></div>
+          <p>Claude and the historical baseline face the same overnight window. Every forecast stays in the record, including nights when the model passes.</p>
+        </div>
+        <ol class="timeline">
+          <li><div class="rail"><span></span></div><p class="time">Close −20 min</p><h3>Freeze the evidence</h3><p>Lock the stock price, public news and scheduled events. Fix a call and put with the same strike and expiry.</p></li>
+          <li><div class="rail"><span></span></div><p class="time">By close −15 min</p><h3>Seal the blind forecast</h3><p>Record three outcome probabilities and each option’s expected next-morning bid and maximum acceptable cost.</p></li>
+          <li><div class="rail"><span></span></div><p class="time">By close −10 min</p><h3>Reveal and decide</h3><p>Show the quotes. The model chooses the call, the put or cash. A paper entry uses a fresh ask in the predeclared one-minute window.</p></li>
+          <li><div class="rail"><span></span></div><p class="time">Next session · 09:45 ET</p><h3>Observe the outcome</h3><p>Score the stock move and both option bids. An unavailable bid leaves a timing gap. A later verified exit is recorded separately.</p></li>
+        </ol>
+        <div class="score-grid">
+          <article><h3>Probability skill</h3><p>Three-class Brier scores compare the model with a historical event-group baseline on the same nights. Lower scores reward better probability estimates.</p></article>
+          <article><h3>Option valuation</h3><p>Absolute error measures the distance between each blind estimate and the observed next-morning bid. A second benchmark carries forward the revealed bid.</p></article>
+          <article><h3>Paper decisions</h3><p>A single-leg simulation tracks cash and drawdown after fees. A separate straddle benchmark requires synchronized quotes with sufficient displayed size on both legs.</p></article>
+        </div>
+        <div class="methods-link"><p>Eligible contracts have 7–14 calendar days to expiry. The protocol targets 10 days and the nearest common strike, with predefined tie breaks. Early closes use the same offsets.</p><a class="secondary" href="https://github.com/Yuchi-Wang02/overnight-decision-lab/blob/main/research/METHODS.md">Full methods</a></div>
+      </div>
+    </section>
+
+    <section class="wrap content-section context-section" aria-labelledby="motivation-title">
+      <div class="context-intro"><p class="kicker"><span class="dot"></span>Research history</p><h2 id="motivation-title">Why the question changed</h2><p>An earlier study asked Claude to choose a direction each evening. Its hit rate led us to study how well the model can express uncertainty and estimate an executable price.</p></div>
+      <div class="legacy-card">
+        <div class="legacy-head"><h3>Earlier directional study</h3><span class="sample-size">126 scored nights</span></div>
+        <table><thead><tr><th scope="col">Forecast</th><th scope="col">Correct</th><th scope="col">Hit rate</th></tr></thead><tbody id="legacy-table"></tbody></table>
+        <p>These are archived stock-direction results. No executable option return was established for this sample.</p>
+      </div>
+    </section>
+    <section class="wrap launch" aria-labelledby="launch-title">
+      <div><p class="kicker"><span class="dot"></span>Launch snapshot · Dec 1, 2026, morning ET</p><h2 id="launch-title">Forward results are pending.</h2><p>The launch snapshot contains zero scored forward nights. Reviews are planned after nights 20, 60 and 120.</p></div>
+      <a class="primary" href="https://github.com/Yuchi-Wang02/overnight-decision-lab">Review the research code</a>
+    </section>
+  </main>
+  <footer><div class="wrap"><span class="wordmark"><span class="mark small" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Overnight Decision Lab</span><a href="#main">Back to top</a></div></footer>
+  <noscript><p class="no-script">Enable JavaScript to explore the historical counts. The study design and launch snapshot are available above.</p></noscript>
+</body>
+</html>

@@ -27,12 +27,12 @@ The baselines take the supplied synthetic news label as an input. Fixed candidat
 3. Model one entry at the observed ask and one exit at the next-morning bid. Deduct a fee on each side. This is a quote-based execution assumption. Actual queue position, latency and fills are unobserved.
 4. Score directional hits across every session, including abstentions. Count completed round trips separately. Sum cost-adjusted P&L in normalized units and measure maximum peak-to-trough decline of cumulative P&L starting at zero. Each independent scenario has the same budget. Drawdown depends on fixture order. An unresolved exit makes the aggregate P&L and drawdown unavailable.
 
-## What the private deployment adds
+## Original prototype
 
-The originating SNDK prototype runs on a cloud Linux host. A broker-authorized process captures quotes and reconciles positions. A separate unprivileged Claude process researches timestamped public news and writes a structured decision. Before order submission the executor rechecks the packet identity, as-of deadline, account state, quote age, spread and price ceiling. It records a stable order reference before contacting the broker so a lost acknowledgement can be reconciled on restart. The next-session sell-to-close requires a matched entry fill. Exchange-calendar scheduling adjusts for early closes and holidays.
+The original SNDK prototype used a cloud Linux host. Separate processes handled timestamped public news, broker observations and reconciliation. The executor checked quote freshness, evidence identity and price limits, and logged a stable order reference for restart recovery. That service was retired before the new paper study. [Forward study methods](research/METHODS.md)
 
 The public edition replaces these private connections with fixtures and an offline scorer. The synthetic sessions do not estimate win rate, expected return or execution quality in the market.
 
-## A prospective test
+## Historical design note
 
 Freeze the prompts and universe before collecting a sequence of consecutive sessions. Archive the exact input, model version, decision time and quotes, including skipped days and failed exits. Run each baseline on the same sessions. Report paired session-level differences, costs, coverage and reasons for abstention. Examine the subset on which decisions differ, alongside the full sample, before attributing an effect to the model.

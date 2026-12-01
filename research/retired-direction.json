@@ -1,0 +1,94 @@
+{
+  "study": "Retired overnight direction-only replay",
+  "archived_as_of": "2026-12-01T08:48:00-05:00",
+  "entry_date_range": [
+    "2026-06-01",
+    "2026-11-30"
+  ],
+  "sessions": 127,
+  "scored": 126,
+  "correct": {
+    "model": 52,
+    "momentum": 49,
+    "always_up": 62
+  },
+  "monthly": [
+    {
+      "month": "2026-06",
+      "n": 21,
+      "scored": 21,
+      "model": 7,
+      "momentum": 9,
+      "always_up": 13
+    },
+    {
+      "month": "2026-07",
+      "n": 22,
+      "scored": 22,
+      "model": 13,
+      "momentum": 7,
+      "always_up": 9
+    },
+    {
+      "month": "2026-08",
+      "n": 21,
+      "scored": 21,
+      "model": 7,
+      "momentum": 8,
+      "always_up": 15
+    },
+    {
+      "month": "2026-09",
+      "n": 21,
+      "scored": 21,
+      "model": 8,
+      "momentum": 12,
+      "always_up": 9
+    },
+    {
+      "month": "2026-10",
+      "n": 22,
+      "scored": 22,
+      "model": 9,
+      "momentum": 6,
+      "always_up": 7
+    },
+    {
+      "month": "2026-11",
+      "n": 20,
+      "scored": 19,
+      "model": 8,
+      "momentum": 7,
+      "always_up": 9
+    }
+  ],
+  "note": "Paired historical directional predictions. The last session had no next-morning outcome at the archive cutoff. The later calibration uses an independently defined return window and includes the now observed final outcome. Historical point-in-time news and a complete executable option quote history were unavailable. These counts do not measure option profitability.",
+  "model_option_entries": 0,
+  "nights_without_eligible_candidate": 23,
+  "paired_direction_comparison": {
+    "agreement": 81,
+    "claude_only_correct": 24,
+    "momentum_only_correct": 21,
+    "two_sided_exact_p_on_disagreements": 0.766
+  },
+  "hypothetical_underlying_proxy": {
+    "description": "A separate mechanical exercise takes one unit of directional stock exposure each night even when the model elected cash. Compounded gross changes use entry/next-morning stock observations; fees, spread and borrowing costs are omitted. Drawdown is exit-to-exit. These values are hypothetical stock proxies, not the option strategy or a brokerage record.",
+    "method_metrics": {
+      "model": {
+        "priced_nights": 125,
+        "gross_compounded_change_pct": -70.44,
+        "worst_peak_to_trough_change_pct": -75.6
+      },
+      "momentum": {
+        "priced_nights": 125,
+        "gross_compounded_change_pct": -78.16,
+        "worst_peak_to_trough_change_pct": -79.24
+      },
+      "always_up": {
+        "priced_nights": 125,
+        "gross_compounded_change_pct": -18.05,
+        "worst_peak_to_trough_change_pct": -42.55
+      }
+    }
+  }
+}
